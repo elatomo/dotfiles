@@ -38,7 +38,7 @@ This function should only modify configuration layer settings."
      ;; Uncomment some layer names and press `SPC f e R' (Vim style) or
      ;; `M-m f e R' (Emacs style) to install them.
      ;; ----------------------------------------------------------------
-     auto-completion
+     (auto-completion :disabled-for org)
      better-defaults
      emacs-lisp
      lsp
@@ -87,12 +87,13 @@ This function should only modify configuration layer settings."
                  llm-client-enable-gptel t
                  gptel-default-mode 'org-mode
                  gptel-api-key 'gptel-api-key-from-auth-source
-                 gptel-model "claude-sonnet-4-5-20250929")
+                 gptel-model "claude-sonnet-5-5")
      toml
      janet
      csv
      php
      terraform
+     ansible
      )
 
    ;; List of additional packages that will be installed without being wrapped
@@ -909,6 +910,19 @@ before packages are loaded."
 
   ;; Enable Anthropic / Claude in gptel
   (gptel-make-anthropic "Claude" :stream t :key gptel-api-key)
+
+  ;; Mistral via local gptel-mistral.el (PR pending upstream)
+  (with-eval-after-load 'gptel
+    (add-to-list 'load-path (expand-file-name "lisp/" dotspacemacs-directory))
+    (require 'gptel-mistral)
+    (gptel-make-mistral "Mistral"
+      :stream t
+      :key gptel-api-key        ; reads api.mistral.ai from authinfo
+      :models '(mistral-large-latest
+                mistral-5-flash
+                mistral-5-nano
+                mistral-small-latest)))
+
   )
 
 
