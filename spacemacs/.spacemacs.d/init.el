@@ -87,7 +87,7 @@ This function should only modify configuration layer settings."
                  llm-client-enable-gptel t
                  gptel-default-mode 'org-mode
                  gptel-api-key 'gptel-api-key-from-auth-source
-                 gptel-model "claude-sonnet-4-5-20250929")
+                 gptel-model "claude-sonnet-5-5")
      toml
      janet
      csv
